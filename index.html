@@ -1,0 +1,156 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CRITICAL_SYSTEM_ACCESS_HARSHITA</title>
+    <style>
+        body {
+            background-color: #0d0d0d;
+            color: #00ff41; /* Classic Matrix/Terminal Green */
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        #terminal {
+            width: 80%;
+            max-width: 600px;
+            border: 1px solid #00ff41;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+            background: rgba(0, 0, 0, 0.9);
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 20px;
+            background: #00ff41;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .btn-container {
+            margin-top: 30px;
+            display: flex;
+            gap: 20px;
+        }
+
+        button {
+            background: transparent;
+            border: 1px solid #00ff41;
+            color: #00ff41;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-family: 'Courier New', Courier, monospace;
+            text-transform: uppercase;
+        }
+
+        button:hover {
+            background: #00ff41;
+            color: #000;
+        }
+
+        #error-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0000aa; /* Blue screen of death */
+            color: white;
+            padding: 50px;
+            box-sizing: border-box;
+            z-index: 1000;
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="terminal">
+        <div id="output"></div>
+        <span class="cursor"></span>
+
+        <div id="actions" class="hidden">
+            <p>> DO YOU ACCEPT THESE TERMS, HARSHITA?</p>
+            <div class="btn-container">
+                <button onclick="accept()">[ ACCEPT ]</button>
+                <button id="denyBtn" onmouseover="dodge()">[ REJECT ]</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="error-screen">
+        <h1>:( SYSTEM_FAILURE</h1>
+        <p>Error Code: ERROR_HARSHITA_NOT_FOUND_IN_HEART</p>
+        <p>The system cannot proceed without a 'YES' input.</p>
+        <p>Rebooting in 3 seconds...</p>
+    </div>
+
+    <script>
+        const lines = [
+            "> Initializing Love_Protocol_2.1...",
+            "> Scanning database for: 'Harshita'...",
+            "> Match found: Perfect 10/10.",
+            "> Analyzing cuteness levels... [OVERLOAD]",
+            "> Warning: Heart rate increasing...",
+            "> Propose_Day.exe is ready to run.",
+            "> LOG: I really like you, Harshita. Like, a lot."
+        ];
+
+        let i = 0;
+        const output = document.getElementById('output');
+
+        function typeLine() {
+            if (i < lines.length) {
+                const p = document.createElement('p');
+                p.textContent = lines[i];
+                output.appendChild(p);
+                i++;
+                setTimeout(typeLine, 800);
+            } else {
+                document.getElementById('actions').classList.remove('hidden');
+            }
+        }
+
+        function dodge() {
+            const btn = document.getElementById('denyBtn');
+            // Show fake error screen
+            document.getElementById('error-screen').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('error-screen').style.display = 'none';
+                // Move the button so she can't click it easily next time
+                btn.style.position = 'absolute';
+                btn.style.left = Math.random() * 80 + 'vw';
+                btn.style.top = Math.random() * 80 + 'vh';
+            }, 1000);
+        }
+
+        function accept() {
+            document.getElementById('terminal').innerHTML = `
+                <h1>ACCESS GRANTED!</h1>
+                <p>***************************************</p>
+                <p>CONGRATULATIONS HARSHITA!</p>
+                <p>You have officially upgraded to "Partner Status".</p>
+                <p>I'll see you as my wife very soon ! ❤️</p>
+                <p>***************************************</p>
+            `;
+            document.body.style.backgroundColor = "#2d0000";
+        }
+
+        // Start typing
+        typeLine();
+    </script>
+</body>
+</html>
